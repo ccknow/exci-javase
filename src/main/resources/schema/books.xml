@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bookstroe>
+  <book id="b001">
+     <title>java core</title>
+     <price>98</price>
+  </book>
+    <book id="b002">
+     <title>thinking in java</title>
+     <price>200</price>
+  </book>
+  </bookstroe>

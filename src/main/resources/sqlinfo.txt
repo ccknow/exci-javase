@@ -1,0 +1,152 @@
+create table sms_info
+(
+  id         NUMBER(18) not null,
+  org_id    VARCHAR2(50),
+  org_name    VARCHAR2(50),
+  month    VARCHAR2(50),
+  operator        VARCHAR2(20),
+  product_type         VARCHAR2(25),
+  created_date       date,
+  created_by       VARCHAR2(30)
+);
+
+create sequence SEQ_sms_info
+minvalue 0
+maxvalue 999999999999999999
+start with 260
+increment by 1
+cache 10;
+
+create table org_info
+(
+  id         NUMBER(18) not null,
+  org_id    VARCHAR2(50),
+  org_name    VARCHAR2(50) 
+);
+
+
+create sequence SEQ_org_info
+minvalue 0
+maxvalue 999999999999999999
+start with 260
+increment by 1
+cache 10;
+
+insert into org_info values(SEQ_org_info.Nextval,'1','a');
+insert into org_info values(SEQ_org_info.Nextval,'2','b');
+insert into org_info values(SEQ_org_info.Nextval,'3','c');
+insert into org_info values(SEQ_org_info.Nextval,'4','d');
+insert into org_info values(SEQ_org_info.Nextval,'5','e');
+insert into org_info values(SEQ_org_info.Nextval,'6','f');
+insert into org_info values(SEQ_org_info.Nextval,'7','g');
+insert into org_info values(SEQ_org_info.Nextval,'8','h');
+insert into org_info values(SEQ_org_info.Nextval,'9','i');
+insert into org_info values(SEQ_org_info.Nextval,'10','j');
+insert into org_info values(SEQ_org_info.Nextval,'11','k');
+
+-- 取1<= x < 3的整数
+select trunc(dbms_random.value(1, 3)) from dual 
+
+
+declare
+  cursor org_cursor is select org_id,org_name from org_info;
+  p_orgid org_info.org_id%type;
+  p_orgname org_info.org_name%type;
+  TYPE org_type IS RECORD(
+       t_orgid org_info.org_id%type,
+       t_orgname org_info.org_name%type);
+       
+  TYPE test_type_array IS TABLE OF org_type INDEX BY BINARY_INTEGER; --定义存放test记录的数组类型 
+  test_rec   org_type; --声明变量，类型：test记录类型
+  test_rec_array test_type_array; --声明变量，类型：存放test记录的数组类型
+
+begin
+
+  for i in 1..10
+    loop
+  --insert into sms_info (id,org_id,org_name,month,operator,product_type,created_date,created_by) values
+  --(SEQ_sms_info.Nextval,
+  dbms_output.put_line('Hello World');
+  end loop;
+end;
+
+
+
+
+declare
+  cursor org_cursor is select org_id,org_name from org_info;
+  p_orgid org_info.org_id%type;
+  p_orgname org_info.org_name%type;
+  TYPE org_type IS RECORD(
+       t_orgid org_info.org_id%type,
+       t_orgname org_info.org_name%type);
+       
+  TYPE test_type_array IS TABLE OF org_type INDEX BY BINARY_INTEGER; --定义存放test记录的数组类型 
+  test_rec   org_type; --声明变量，类型：test记录类型
+  test_rec_array test_type_array; --声明变量，类型：存放test记录的数组类型
+  i_index integer := 1;
+begin
+
+  for i in 1..10
+    loop
+    
+    for v_cur in (select * from  org_info) loop
+      test_rec_array(i_index) := v_cur;
+      end loop;
+  i_index := MOD(i_index,i);
+  insert into sms_info (id,org_id,org_name) values (SEQ_sms_info.Nextval,test_rec_array(i_index).t_orgid, test_rec_array(i_index).t_orgname);
+  dbms_output.put_line('Hello World');
+  i_index := i_index + 1;
+  end loop;
+  commit;
+end;
+
+
+
+declare
+  cursor org_cursor is select org_id,org_name from org_info;
+  p_orgid org_info.org_id%type;
+  p_orgname org_info.org_name%type;
+  TYPE org_type IS RECORD(
+       t_orgid org_info.org_id%type,
+       t_orgname org_info.org_name%type);
+       
+  TYPE test_type_array IS TABLE OF org_type INDEX BY BINARY_INTEGER; --定义存放test记录的数组类型 
+  test_rec   org_type; --声明变量，类型：test记录类型
+  test_rec_array test_type_array; --声明变量，类型：存放test记录的数组类型
+  i_index integer := 1;
+begin
+
+  for i in 1..10
+    loop
+      
+  i_index := MOD(i_index,i);
+  insert into sms_info (id,org_id,org_name,month,operator,product_type,created_date,created_by) values
+  (SEQ_sms_info.Nextval,test_rec_array(i_index).t_orgid, test_rec_array(i_index).t_orgname,'','','',sysdate,'sf');
+  dbms_output.put_line('Hello World');
+  i_index := i_index + 1;
+  end loop;
+  commit;
+end;
+
+
+
+
+select trunc(dbms_random.value(1, 3)) from dual 
+
+
+declare 
+    type table_type is table of  org_info%rowtype
+    index by binary_integer;
+    
+    l_table_type table_type;
+    i_index integer := 0;
+       
+begin
+    for v_cur in (select * from  org_info) loop
+        i_index := i_index + 1;
+        l_table_type(i_index) := v_cur;
+        dbms_output.put_line('i_index:' || i_index || ',empno.:' || l_table_type(i_index).org_name);
+    end loop;
+
+end;

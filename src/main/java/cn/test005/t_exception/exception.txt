@@ -1,0 +1,115 @@
+class  
+{
+    public static void main(String[] args) 
+    {
+        System.out.println("Hello World!");
+    }
+}
+
+异常：
+
+1，它是什么？
+    就是不正常，是java运行时发生的不正常情况。
+    怎么来的？java按照面向对象思想将问题进行描述，封装成了对象。
+    问题的基本信息有：名字，信息，位置。
+    举例说明：
+    角标越界。
+
+2，它有特点？
+    1，问题有很多，分成两大派一种是可处理的Exception，一种是不需要处理的Error。
+    这样就形成了体系。
+    2，这个体系具备着独一无二的可抛性。可抛性：可以被throw throws关键字操作。 
+    3，异常中还分了编译器检测异常，运行时异常。区别是：编译时被检测的异常需要定义针对性的处理方式。
+        运行时异常，通常功能内部抛出，可以不需要在功能上声明。
+
+
+3，它怎么用？
+    1，java提供了很多对已有问题的异常对象。
+        同时也可以自定义异常对象，只要继承Exception 或者RuntimeException就哦了。
+        里面就简单的写法就是只定义构造函数，父类有几个，子类写几个，
+        子类的构造函数就一句super调用父类中对应的构造函数即可。
+        class  MyException extends Exception
+        {
+            MyException()
+            {
+                super();
+            }
+            MyException(String message)
+            {
+                super(message);
+            }
+        }
+
+    2，功能中满足某一个特定条件，出现了问题，可以用throw 将问题对象抛出。
+        并用throws在功能上声明，声明的目的是让调用者进行预先处理。 
+
+
+    3，对于异常处理，可以使用try catch finally完成。
+        记住：catch才是真正的处理部分。
+
+    练习：除法运算，除数不可以为负数。
+            第二，获取长方形面积。长宽不可以为0和负数。
+
+            class Rec
+            {
+                private int length;
+                private int width;
+                Rec(int length,int width)
+                {
+                    this.length = length;
+                    this.width = width;
+                }
+                public int getArea()
+                {
+                    return length*width;
+                }
+            }
+
+4，它什么时候用？
+        1，当功能调用因为参数非法导致功能无法运行，这时要用异常体现。 
+
+        public int div(int a,int b)//a=1,b=-1
+        {
+            if(b==0)
+                throw new ArithmeticException("被零除了");//  / by zero;
+            return a/b;
+        }
+        提高了程序的健壮性，将功能流程代码很问题处理代码进行了分离。
+
+
+        try
+        {
+            
+        }
+        catch ()
+        {
+        }
+        处理异常，但不需要对资源进行释放。
+
+        try
+        {
+            
+        }
+        finally
+        {
+            //将关闭资源的代码存放在finally中。
+        }
+        不处理异常，但是需要进行资源释放。
+
+
+        function()
+        {
+            try
+            {
+                连接数据库。
+
+                操作数据库。throw new Exception();
+
+            }
+            finally
+            {
+                关闭数据库。
+                
+            }
+            
+        }

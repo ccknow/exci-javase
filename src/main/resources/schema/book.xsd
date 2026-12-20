@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" 
+        targetNamespace="http://www.cy.org/2001/XMLSchema">
+		<!-- 
+			1、当前文档books.xsd是scheme文档 ，跟元素是schema
+			2、有一个官方约束文档，用来约束xml
+			       命名空间：xmlns
+			   xmlns="http://www.w3.org/2001/XMLSchema" 默认命名空间声明
+		       schema根元素是官方规定的
+		       
+		 	3、
+		-->
+</schema>

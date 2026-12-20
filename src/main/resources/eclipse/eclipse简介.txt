@@ -1,0 +1,155 @@
+eclipse(日蚀): IDE.:是由java编写的。
+
+
+www.eclipse.org 
+eclipse classic 经典版 
+for javase
+for javaee.:集成了java web开发所需要的一些环境插件。
+for javascript:
+for C++;
+
+
+eclipse+自定义的web插件 = MyEclipse(收费). 
+
+---------------------
+
+eclipse默认是E文的。
+能不能改成中文呢？可以的。去下载一个版本兼容的中文插件包。
+
+发现插件包它的目录结构和eclipse目录结构一致。
+eclipse
+    |--features
+    |--plugins
+
+两种方式进行eclipse插件安装。
+1，将插件包的eclipse目录复制到eclipse主程序下。提示覆盖，点确定。
+    卸载太麻烦。
+2，在eclipse的主目录下定义一个links目录。
+    在该目录中，定义一个文件，记录住插件包的路径即可。
+    格式： path=插件包中eclipse文件夹的父目录。注意：如果目录分隔符用 \ ，必须转义。
+
+    可以通过查看\eclipse\configuration\org.eclipse.update\platform.xml文件，
+    以明确插件是否加载，如果加载没有效果，有可能版本不兼容。
+
+    建议使用该种方式，方便于卸载。
+
+--------------------------------------
+
+
+
+
+外挂插件的步骤：
+1，在eclipse的目录下建立links目录。
+
+2，在links目录下，建立一个文件，内容为插件eclipse目录的父目录；
+    path=插件eclipse目录的父目录  path=F:\\Eclipse\\NLpack1-eclipse-SDK-3.2.1-win32
+
+3，打开eclipse进行验证。
+
+
+扩展：
+如果外挂多个插件：
+重复第二步，可配置多个连接文件。
+
+通过eclipse的目录中的configuration\org.eclipse.update目录下的platform.xml文件可以看到配置的路径。
+
+
+将连接文件删除，即可卸载插件。
+
+注意：
+如果执行eclipse.exe出现对话框提示jre or jdk无效。
+解决：配置一下path环境变量将jdk的目录下的bin目录配置其中。
+
+
+
+-------------------------------
+快捷键：
+
+Alt+/:辅助功能，联想语句块，内容辅助，自动导包。*****
+
+Ctrl+Shift+o:导入代码区中所有类或者接口。
+
+Ctrl+Alt+上下键：复制单行或多行。*****
+
+Ctrl+D:删除所选行。*****
+
+Ctrl+i:让光标到默认代码位置。
+
+Alt+上下键：移动一行代码。*****
+
+Ctrl+/:注释或取消单行注释。*****
+
+Ctrl+Shift+/:对选定区域进行多行注释.*****
+
+Ctrl+Shift+\:取消多行注释。只要将光标放在多行注释内即可。*****
+
+Ctrl+Shift+F:格式化代码。*****
+
+Ctrl+M:将当前视窗最大化与原状态切换。
+
+Ctrl+1:在选中的出错位置给出解决方案。*****
+
+F4：列出指定类的层次关系。打开层次视窗。
+
+F3：列出指定类或者方法的源码。
+
+F2: 显示方法或者类的注释描述信息。
+
+Alt+Shift++s:调出Source菜单。
+
+Ctrl+Shift+X ：变成大写。
+
+Ctrl+Shift+Y : 变成小写。
+
+------------------------------
+
+
+eclipse基本设置。
+
+
+window--preferences
+
+
+
+------------------------------
+
+在工程中导入工具jar包。
+
+两种方式：
+1，右键项目--选择Properties---Java Build Path--选择Liberiers标签。
+    Add External Jars--选择要导入的jar包。即可
+    这样做有个问题就是如果jar路径发生变化。项目就不能使用到这个jar包。
+
+2，在项目中建立一个lib目录，专门用于存放项目所使用到的jar工具包。
+    将要使用到jar包复制粘贴进来，并在jar上点右键--选择Builder Path---Add to Biuld Path，即可。
+    这是jar包中的对象，就可以使用了。
+    这样做的好处：项目移动，jar随项目移动。
+
+
+
+-----------------------------
+
+debug：
+通过加入端点可以让程序执行停止在端点位置上。
+
+通过Debug as，运行调试程序，同时打开debug视图。
+
+F5 ： 进入到当前行的方法中。
+
+F6 : 一句一句向下执行。
+
+F7 ： 返回原被调试程序。没有进入任何方法内。F7不可以用。
+
+Ctrl+R ：直接执行到指定的行位置。进行调试。
+
+
+F8 : 直接执行下一个断点，如果没有下一个断点，结束debug。
+右边的Variables  视窗。
+显示了运行时产生的对象，以及对象的属性和值。
+
+它的出现方便于对程序的调试。
+
+
+
+
+
