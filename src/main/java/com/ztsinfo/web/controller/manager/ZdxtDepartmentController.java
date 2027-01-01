@@ -21,6 +21,7 @@ import com.ztsinfo.web.controller.base.BaseController;
 @RequestMapping(value = "manager/department")
 public class ZdxtDepartmentController extends BaseController {
 
+
 	@Autowired
 	private ZdxtDepartmentService zdxtDepartmentService;
 
